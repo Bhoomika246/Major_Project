@@ -7,7 +7,7 @@ from imblearn.over_sampling import SMOTE
 import os
 
 # Load and preprocess data
-df = load_data("../data/raw/toddlers.csv")
+df = load_data("data/raw/toddlers.csv")
 df = preprocess(df)
 
 print(f"Dataset shape after preprocessing: {df.shape}")
@@ -56,6 +56,7 @@ joblib.dump(smote_model, "../models/smote_model.pkl")
 print("Models saved to models/")
 
 # Save metrics
+os.makedirs("../results", exist_ok=True)
 metrics_text = f"""
 Pipeline Results:
 =================

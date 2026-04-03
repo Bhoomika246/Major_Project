@@ -2,7 +2,9 @@ import pandas as pd
 
 def load_data(path):
     df = pd.read_csv(path)
+    print(f"Loaded data from {path}, shape: {df.shape}")
     df = df.drop_duplicates()
+    print(f"After drop_duplicates: {df.shape}")
     return df
 
 def preprocess(df):
